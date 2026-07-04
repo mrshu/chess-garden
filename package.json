@@ -1,0 +1,17 @@
+{
+  "name": "chess-garden",
+  "version": "1.0.0",
+  "description": "Chess Garden — a gentle chess puzzle adventure for children",
+  "main": "index.js",
+  "scripts": {
+    "test": "node tools/validate-levels.mjs",
+    "start": "python3 -m http.server 8080"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "chess.js": "^1.4.0"
+  }
+}
