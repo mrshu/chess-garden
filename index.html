@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#ffedd2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Chess Garden</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌷</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ── Title ─────────────────────────────────────────────────── -->
+  <section id="s-title" class="screen">
+    <div class="title-sky">
+      <div class="t-cloud c1"></div><div class="t-cloud c2"></div>
+      <div class="t-sun"></div>
+    </div>
+    <h1 class="wordmark"><span>Chess</span><span>Garden</span></h1>
+    <div class="title-heroes">
+      <div id="title-pawn" class="t-piece t-pawn"></div>
+      <div id="title-knight" class="t-piece t-knight"></div>
+    </div>
+    <div class="title-hill"></div>
+    <button id="btn-play" class="big-play" aria-label="Play">
+      <span class="play-tri">▶</span>
+    </button>
+  </section>
+
+  <!-- ── Garden home ───────────────────────────────────────────── -->
+  <section id="s-garden" class="screen">
+    <svg id="garden-svg" class="garden-svg" preserveAspectRatio="xMidYMid slice"></svg>
+    <div class="garden-top">
+      <div class="count-chip">🌼 <span id="garden-count">0 / 30</span></div>
+      <button id="btn-settings" class="icon-btn muted" aria-label="Settings">⚙︎</button>
+    </div>
+    <div class="garden-bottom">
+      <button id="btn-map" class="icon-btn big" aria-label="Level map">🗺️</button>
+      <button id="btn-garden-play" class="big-play" aria-label="Play next puzzle">
+        <span class="play-tri">▶</span>
+      </button>
+      <div class="icon-btn ghost"></div>
+    </div>
+  </section>
+
+  <!-- ── Level map ─────────────────────────────────────────────── -->
+  <section id="s-map" class="screen">
+    <div class="map-top">
+      <button id="btn-map-back" class="icon-btn" aria-label="Back">🏡</button>
+      <div class="map-title">🌷</div>
+      <div class="icon-btn ghost"></div>
+    </div>
+    <div id="map-worlds" class="map-worlds"></div>
+  </section>
+
+  <!-- ── Puzzle ────────────────────────────────────────────────── -->
+  <section id="s-puzzle" class="screen">
+    <div class="pz-top">
+      <button id="btn-pz-back" class="icon-btn" aria-label="Back">🗺️</button>
+      <div class="pz-badge"><span id="pz-world">🌱</span><span id="pz-id">1</span></div>
+      <div id="obj-chip" class="obj-chip"></div>
+    </div>
+    <div class="board-wrap">
+      <div id="board"></div>
+      <div id="toast" class="toast"></div>
+    </div>
+    <div class="pz-controls">
+      <button id="btn-undo" class="icon-btn" aria-label="Undo">↩️</button>
+      <button id="btn-hint" class="icon-btn glow" aria-label="Hint">💡</button>
+      <button id="btn-restart" class="icon-btn" aria-label="Restart">🔄</button>
+    </div>
+  </section>
+
+  <!-- ── Overlays ──────────────────────────────────────────────── -->
+  <div id="ov-win" class="overlay">
+    <div class="confetti"></div>
+    <div class="win-card">
+      <div class="win-label">Goal!</div>
+      <div class="win-reward">🌼</div>
+      <div class="win-btns">
+        <button class="win-home icon-btn" aria-label="Garden">🏡</button>
+        <button class="win-next big-play" aria-label="Next puzzle">
+          <span class="play-tri">▶</span></button>
+        <button class="win-again icon-btn" aria-label="Play again">🔄</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="ov-promo" class="overlay">
+    <div class="promo-card">
+      <div class="promo-title">✨</div>
+      <div class="promo-choices"></div>
+    </div>
+  </div>
+
+  <div id="ov-settings" class="overlay">
+    <div class="settings-card">
+      <div class="settings-row">
+        <span class="settings-label">🔊 Sound</span>
+        <label class="switch"><input type="checkbox" id="tgl-sound" checked>
+          <span class="slider"></span></label>
+      </div>
+      <div class="settings-row">
+        <span class="settings-label">🧹 Start over</span>
+        <button id="btn-reset" class="reset-btn"><span class="reset-fill"></span>
+          <span class="reset-txt">hold…</span></button>
+      </div>
+      <button id="btn-settings-close" class="settings-close">OK</button>
+      <div class="settings-note">Chess Garden · real chess for small hands</div>
+    </div>
+  </div>
+
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
